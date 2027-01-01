@@ -9,6 +9,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      # The latest command-line tools require JDK 17+, but we must use JDK 8
+      # for Gradle 4.6 / AGP 3.2.1 compatibility. Skip the JDK version check.
+      SKIP_JDK_VERSION_CHECK: true
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
