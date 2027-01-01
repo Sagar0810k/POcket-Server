@@ -28,11 +28,9 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
           echo "sdk.dir=$ANDROID_HOME" > $GITHUB_WORKSPACE/local.properties
           echo "--- Platforms ---"
-          ls $ANDROID_HOME/platforms/ 2>/dev/null || echo "(none)"
+          ls "$ANDROID_HOME/platforms/" 2>/dev/null || echo "(none)"
           echo "--- Build tools ---"
-          ls $ANDROID_HOME/build-tools/ 2>/dev/null || echo "(none)"
-          echo "--- cmdline-tools ---"
-          ls $ANDROID_HOME/cmdline-tools/ 2>/dev/null || echo "(none)"
+          ls "$ANDROID_HOME/build-tools/" 2>/dev/null || echo "(none)"
 
       - name: Install Gradle 4.6
         run: |
@@ -51,39 +49,39 @@ jobs:
           fi
           echo "APK found: $(ls -lh app/build/outputs/apk/debug/app-debug.apk)"
 
-      - name: Create or update GitHub Release
+      - name: Create GitHub Release and upload APK
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: Sagar0810k/POcket-Server
+          TAG: v1.0
         run: |
           set -e
           APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
-          RELEASE_NOTES="PocketServer v1.0 — Initial Release
+          API="https://api.github.com/repos/$REPO"
+          AUTH="Authorization: token $GITHUB_TOKEN"
 
-Built automatically via GitHub Actions on push to main.
+          echo "Checking if release $TAG exists..."
+          RELEASE_ID=$(curl -s -H "$AUTH" "$API/releases/tags/$TAG" | grep '"id"' | head -1 | sed 's/.*: *//; s/,//')
 
-Install: adb install -r app-debug.apk"
-
-          # Check if gh CLI is available
-          if ! command -v gh >/dev/null 2>&1; then
-            echo "ERROR: gh CLI not found"
-            exit 1
-          fi
-
-          # Create release if it doesn't exist
-          if ! gh release view v1.0 >/dev/null 2>&1; then
-            echo "Creating release v1.0..."
-            gh release create v1.0 \
-              --title "PocketServer v1.0" \
-              --notes "$RELEASE_NOTES" \
-              --latest
+          if [ -z "$RELEASE_ID" ]; then
+            echo "Creating release $TAG..."
+            RELEASE_RESPONSE=$(curl -s -X POST -H "$AUTH" \
+              -H "Accept: application/vnd.github+json" \
+              "$API/releases" \
+              -d "{\"tag_name\": \"$TAG\", \"name\": \"PocketServer $TAG\", \"body\": \"PocketServer v1.0 — Initial Release\\n\\nBuilt automatically via GitHub Actions.\\n\\nInstall: adb install -r app-debug.apk\"}")
+            RELEASE_ID=$(echo "$RELEASE_RESPONSE" | grep '"id"' | head -1 | sed 's/.*: *//; s/,//')
+            echo "Release created with ID: $RELEASE_ID"
           else
-            echo "Release v1.0 already exists, updating asset..."
+            echo "Release $TAG already exists (ID: $RELEASE_ID)"
           fi
 
-          # Upload APK as release asset (overwrites if already exists)
-          echo "Uploading APK to release v1.0..."
-          gh release upload v1.0 "$APK_PATH" --clobber
-          echo "APK uploaded successfully to GitHub Release v1.0"
+          echo "Uploading APK to release $TAG..."
+          UPLOAD_URL="https://uploads.github.com/repos/$REPO/releases/$RELEASE_ID/assets?name=app-debug.apk"
+          curl -s -X POST -H "$AUTH" \
+            -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary @"$APK_PATH" \
+            "$UPLOAD_URL" > /dev/null
+          echo "APK uploaded successfully to GitHub Release $TAG"
 
       - name: Upload APK as workflow artifact (backup)
         uses: actions/upload-artifact@v4
