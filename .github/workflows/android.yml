@@ -52,18 +52,38 @@ jobs:
           echo "APK found: $(ls -lh app/build/outputs/apk/debug/app-debug.apk)"
 
       - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -e
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          RELEASE_NOTES="PocketServer v1.0 — Initial Release
+
+Built automatically via GitHub Actions on push to main.
+
+Install: adb install -r app-debug.apk"
+
+          # Check if gh CLI is available
+          if ! command -v gh >/dev/null 2>&1; then
+            echo "ERROR: gh CLI not found"
+            exit 1
+          fi
+
           # Create release if it doesn't exist
           if ! gh release view v1.0 >/dev/null 2>&1; then
+            echo "Creating release v1.0..."
             gh release create v1.0 \
-              --title "PocketServer v1.0 — Initial Release" \
-              --notes-file RELEASE.md \
+              --title "PocketServer v1.0" \
+              --notes "$RELEASE_NOTES" \
               --latest
+          else
+            echo "Release v1.0 already exists, updating asset..."
           fi
+
           # Upload APK as release asset (overwrites if already exists)
-          gh release upload v1.0 \
-            app/build/outputs/apk/debug/app-debug.apk \
-            --clobber
+          echo "Uploading APK to release v1.0..."
+          gh release upload v1.0 "$APK_PATH" --clobber
+          echo "APK uploaded successfully to GitHub Release v1.0"
 
       - name: Upload APK as workflow artifact (backup)
         uses: actions/upload-artifact@v4
