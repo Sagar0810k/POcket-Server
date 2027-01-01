@@ -9,11 +9,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    env:
-      # The latest command-line tools require JDK 17+, but we must use JDK 8
-      # for Gradle 4.6 / AGP 3.2.1 compatibility. Skip the JDK version check.
-      SKIP_JDK_VERSION_CHECK: true
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,12 +20,29 @@ jobs:
           java-version: '8'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-28" "build-tools;28.0.3"
+          SDK_ROOT=$HOME/android-sdk
+          mkdir -p $SDK_ROOT/platforms $SDK_ROOT/build-tools
+          cd $SDK_ROOT
+
+          # Download Android SDK Platform 28 (API 28)
+          wget -q https://dl.google.com/android/repository/platform-28_r07.zip
+          unzip -q platform-28_r07.zip -d platforms_tmp
+          mv platforms_tmp/android-* platforms/android-28
+          rmdir platforms_tmp
+
+          # Download Build Tools 28.0.3
+          wget -q https://dl.google.com/android/repository/build-tools_r28.0.3-linux.zip
+          unzip -q build-tools_r28.0.3-linux.zip -d buildtools_tmp
+          mv buildtools_tmp/* build-tools/28.0.3
+          rmdir buildtools_tmp
+
+          # Clean up ZIPs
+          rm -f platform-28_r07.zip build-tools_r28.0.3-linux.zip
+
+          # Create local.properties for Gradle
+          echo "sdk.dir=$SDK_ROOT" > $GITHUB_WORKSPACE/local.properties
+          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
 
       - name: Install Gradle 4.6
         run: |
