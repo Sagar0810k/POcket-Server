@@ -42,7 +42,7 @@ flowchart TD
     D --> E[Accept loop thread]
     E --> F[ClientHandler thread pool]
     F --> G[Parse HTTP request]
-    G --> H{GET / HEAD?}
+    G --> H{GET or HEAD?}
     H -->|Yes| I[FileManager.resolveFile]
     H -->|No| J[405 Method Not Allowed]
     I --> K{Path inside shared root?}
@@ -51,9 +51,6 @@ flowchart TD
     L --> N[HTTP response to client]
     J --> N
     M --> N
-    style D fill:#e1f5e1,stroke:#333
-    style E fill:#fff3e0,stroke:#333
-    style F fill:#fff3e0,stroke:#333
 ```
 
 ### System Overview
@@ -66,7 +63,7 @@ graph LR
         CH[ClientHandler pool]
         FM[FileManager]
         NW[NetworkUtils]
-        SD[(Shared Directory /sdcard/PocketServer/)]
+        SD[Shared Directory]
     end
 
     subgraph Client["Laptop / Browser on Same Wi-Fi"]
@@ -79,9 +76,6 @@ graph LR
     FM -->|validate path| SD
     CH -->|HTTP response| Browser
     NW -.->|IP address| UI
-
-    style Phone fill:#e3f2fd,stroke:#01579b
-    style Client fill:#f3e5f5,stroke:#4a148c
 ```
 
 ## Device Compatibility
