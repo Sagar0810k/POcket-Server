@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical"
+    android:padding="10dip">
+
+    <!-- Header -->
+    <TextView
+        android:id="@+id/tv_app_name"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center_horizontal"
+        android:layout_marginBottom="2dip" />
+
+    <TextView
+        android:id="@+id/tv_tagline"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tagline"
+        android:textSize="14sp"
+        android:gravity="center_horizontal"
+        android:layout_marginBottom="20dip" />
+
+    <!-- Server status -->
+    <TextView
+        android:id="@+id/tv_status"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/status_stopped"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#ff0000"
+        android:gravity="center_horizontal"
+        android:layout_marginBottom="5dip" />
+
+    <TextView
+        android:id="@+id/tv_ip"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ip_label"
+        android:textSize="16sp"
+        android:gravity="center_horizontal"
+        android:layout_marginBottom="2dip" />
+
+    <TextView
+        android:id="@+id/tv_port"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/port_label"
+        android:textSize="16sp"
+        android:gravity="center_horizontal"
+        android:layout_marginBottom="2dip" />
+
+    <TextView
+        android:id="@+id/tv_url"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:gravity="center_horizontal"
+        android:layout_marginBottom="20dip" />
+
+    <!-- Controls -->
+    <Button
+        android:id="@+id/btn_start"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_start"
+        android:layout_marginBottom="5dip" />
+
+    <Button
+        android:id="@+id/btn_stop"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_stop"
+        android:enabled="false"
+        android:layout_marginBottom="20dip" />
+
+    <Button
+        android:id="@+id/btn_refresh"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_refresh"
+        android:layout_marginBottom="20dip" />
+
+    <!-- Information section -->
+    <TextView
+        android:id="@+id/tv_info_header"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="Server Information"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="5dip" />
+
+    <TextView
+        android:id="@+id/tv_wifi_status"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/wifi_label"
+        android:textSize="14sp"
+        android:layout_marginBottom="2dip" />
+
+    <TextView
+        android:id="@+id/tv_shared_dir"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/shared_dir_label"
+        android:textSize="14sp"
+        android:layout_marginBottom="10dip" />
+
+    <!-- Message area -->
+    <TextView
+        android:id="@+id/tv_message"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="14sp"
+        android:textColor="#006600"
+        android:gravity="center_horizontal"
+        android:layout_marginBottom="10dip" />
+
+</LinearLayout>

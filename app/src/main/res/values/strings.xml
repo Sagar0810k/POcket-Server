@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketServer</string>
+    <string name="tagline">Your personal local file server.</string>
+
+    <string name="status_stopped">Status: STOPPED</string>
+    <string name="status_running">Status: RUNNING</string>
+    <string name="ip_label">IP Address:</string>
+    <string name="port_label">Port:</string>
+    <string name="url_label">Server URL:</string>
+    <string name="wifi_label">Wi-Fi:</string>
+    <string name="shared_dir_label">Shared Directory:</string>
+
+    <string name="btn_start">START SERVER</string>
+    <string name="btn_stop">STOP SERVER</string>
+    <string name="btn_refresh">REFRESH IP</string>
+
+    <string name="wifi_connected">Connected</string>
+    <string name="wifi_disconnected">Disconnected</string>
+    <string name="wifi_unknown">Unknown</string>
+
+    <string name="server_not_running">Server is not running.</string>
+    <string name="server_started">Server started on port 8080.</string>
+    <string name="server_stopped">Server stopped.</string>
+    <string name="server_start_failed">Failed to start server: %s</string>
+    <string name="already_running">Server is already running.</string>
+    <string name="no_wifi">Wi-Fi is not connected. Please connect to a Wi-Fi network.</string>
+    <string name="no_ip">No IP address available.</string>
+    <string name="refreshing_ip">Refreshing IP address...</string>
+
+    <string name="dir_listing_title">Directory Listing</string>
+    <string name="parent_directory">.. (Parent Directory)</string>
+    <string name="file_not_found">404 - File Not Found</string>
+    <string name="forbidden">403 - Forbidden</string>
+    <string name="method_not_allowed">405 - Method Not Allowed</string>
+    <string name="bad_request">400 - Bad Request</string>
+    <string name="internal_error">500 - Internal Server Error</string>
+
+    <string name="shared_folder_name">PocketServer</string>
+</resources>
