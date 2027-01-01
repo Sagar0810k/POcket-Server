@@ -37,16 +37,16 @@ It is designed specifically for very old Android hardware — originally the **S
 ```mermaid
 flowchart TD
     A[User taps START SERVER] --> B[MainActivity]
-    B --> C[HttpServer.start()]
+    B --> C[Start Http Server]
     C --> D[ServerSocket on port 8080]
     D --> E[Accept loop thread]
     E --> F[ClientHandler thread pool]
     F --> G[Parse HTTP request]
-    G --> H{GET or HEAD?}
-    H -->|Yes| I[FileManager.resolveFile]
+    G --> H{GET or HEAD}
+    H -->|Yes| I[FileManager resolve file]
     H -->|No| J[405 Method Not Allowed]
-    I --> K{Path inside shared root?}
-    K -->|Yes| L[Serve file or directory listing]
+    I --> K{Path inside root}
+    K -->|Yes| L[Serve file or listing]
     K -->|No| M[403 Forbidden]
     L --> N[HTTP response to client]
     J --> N
@@ -57,7 +57,7 @@ flowchart TD
 
 ```mermaid
 graph LR
-    subgraph Phone["Android Phone (API 10)"]
+    subgraph Phone["Android Phone API 10"]
         UI[MainActivity UI]
         HS[HttpServer]
         CH[ClientHandler pool]
@@ -66,11 +66,11 @@ graph LR
         SD[Shared Directory]
     end
 
-    subgraph Client["Laptop / Browser on Same Wi-Fi"]
+    subgraph Client["Laptop Browser Same Wi-Fi"]
         Browser[Web Browser]
     end
 
-    UI -->|start/stop| HS
+    UI -->|start stop| HS
     HS -->|accept| CH
     CH -->|request| FM
     FM -->|validate path| SD
