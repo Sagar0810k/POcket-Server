@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background pocket shape -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1a5fb4" />
+            <corners android:radius="12dip" />
+        </shape>
+    </item>
+
+    <!-- Server rack lines (horizontal white bars) -->
+    <item android:top="18dip" android:bottom="18dip" android:left="14dip" android:right="14dip">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#ffffff" />
+                    <size android:height="4dip" />
+                </shape>
+            </item>
+            <item android:top="8dip">
+                <shape android:shape="rectangle">
+                    <solid android:color="#ffffff" />
+                    <size android:height="4dip" />
+                </shape>
+            </item>
+            <item android:top="16dip">
+                <shape android:shape="rectangle">
+                    <solid android:color="#ffffff" />
+                    <size android:height="4dip" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+
+    <!-- Pocket flap (curved top edge) -->
+    <item android:top="8dip">
+        <rotate android:fromDegrees="180" android:pivotX="50%" android:pivotY="50%">
+            <shape android:shape="oval">
+                <solid android:color="#1a5fb4" />
+                <size android:width="60dip" android:height="30dip" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>
